@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChatBot Aseguradoras</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>ChatBot Aseguradoras</h1>
+            <p>Selecciona tu aseguradora y plan para hacer consultas</p>
+        </header>
+
+        <div class="config-section">
+            <div class="config-row">
+                <div class="select-group">
+                    <label for="aseguradora">Aseguradora:</label>
+                    <select id="aseguradora" required>
+                        <option value="">Selecciona una aseguradora</option>
+                    </select>
+                </div>
+                <div class="select-group">
+                    <label for="plan">Plan:</label>
+                    <select id="plan" required disabled>
+                        <option value="">Primero selecciona una aseguradora</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="chat-container">
+            <div class="chat-messages" id="chatMessages">
+                <div class="message bot-message">
+                    <div class="message-content">
+                        <p>¡Hola! 👋 Soy tu asistente virtual de seguros.</p>
+                        <p>Para comenzar, por favor selecciona tu aseguradora y plan en los menús de arriba, luego escribe tu consulta.</p>
+                    </div>
+                    <div class="message-time" id="initialTime"></div>
+                </div>
+            </div>
+
+            <div class="chat-input-container">
+                <div class="input-group">
+                    <input type="text" id="messageInput" placeholder="Escribe tu consulta aquí..." disabled>
+                    <button id="sendButton" disabled>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="m22 2-7 20-4-9-9-4 20-7z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="loading" id="loading" style="display: none;">
+            <div class="loading-dots">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <p>Procesando consulta...</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
